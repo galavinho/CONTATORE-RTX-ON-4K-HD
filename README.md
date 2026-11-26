@@ -59,7 +59,7 @@ Se nel codice trovate commenti in italiano perfetto, nomi di variabili sensati e
 
 ## 🎬 Trailer ufficiale
 
-Il trailer in 1080p è allegato alla [**release v1.0**](../../releases/tag/v1.0).
+In arrivo su YouTube.
 
 ---
 
