@@ -6,10 +6,10 @@
 ### *Sì, avete letto bene. Ripete il testo. In ray tracing.*
 
 [![Fatto a mano](https://img.shields.io/badge/FATTO%20A%20MANO-100%25-FCEE0A?style=for-the-badge&labelColor=05060A)](#-fatto-a-mano-senza-ai)
-[![Zero AI](https://img.shields.io/badge/AI%20USATA-0%25%20(GIURO)-FF003C?style=for-the-badge&labelColor=05060A)](#-fatto-a-mano-senza-ai)
+[![Zero AI](https://img.shields.io/badge/AI%20USATA-0%25-FF003C?style=for-the-badge&labelColor=05060A)](#-fatto-a-mano-senza-ai)
 [![Amore](https://img.shields.io/badge/AMORE-∞-FF5CC8?style=for-the-badge&labelColor=05060A)](#-fatto-a-mano-senza-ai)
 [![RTX](https://img.shields.io/badge/RTX-ON-00F0FF?style=for-the-badge&labelColor=05060A&logo=nvidia)](#-caratteristiche)
-[![FPS](https://img.shields.io/badge/FPS-20%20(CINEMATOGRAFICI)-FCEE0A?style=for-the-badge&labelColor=05060A)](#-requisiti-di-sistema)
+[![FPS](https://img.shields.io/badge/FPS-20-FCEE0A?style=for-the-badge&labelColor=05060A)](#-requisiti-di-sistema)
 
 <br>
 
@@ -40,7 +40,7 @@ Se nel codice trovate commenti in italiano perfetto, nomi di variabili sensati e
 | | |
 |---|---|
 | 🔁 **Ripete il testo** | Da 1 a 100.000 volte. La funzionalità principale. Rivoluzionaria. |
-| 🌧️ **Città cyberpunk in ray tracing** | Ray marching sulla GPU, fatto a mano (ovviamente) |
+| 🌧️ **Città cyberpunk in ray tracing** | Ray marching sulla GPU, fatto a mano |
 | 🪞 **Riflessi in ray tracing** | Asfalto bagnato, sfere cromate, vetrate. Fino a 3 rimbalzi della luce |
 | 🚗 **Macchine volanti** | Modelli 3D con propulsori, fari, scie, luce sotto la scocca. C'è anche la polizia con la sirena |
 | 🚁 **Droni** | Con le eliche che girano. Davvero. Guardate. |
@@ -89,8 +89,8 @@ Il trailer in 1080p è allegato alla [**release v1.0**](../../releases/tag/v1.0)
 |---|---|---|
 | **Sistema** | Windows 10 | Windows 11 |
 | **Scheda video** | Qualunque cosa con DirectX 9 | RTX 2070 o superiore |
-| **RAM** | 4 GB | 64 GB (per sicurezza) |
-| **FPS attesi** | 20 | 20 (cinematografici) |
+| **RAM** | 4 GB | 64 GB |
+| **FPS attesi** | 20 | 20 |
 | **Scopo reale** | Ripetere del testo | Ripetere del testo |
 
 ---
