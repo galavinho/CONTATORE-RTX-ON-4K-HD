@@ -1,0 +1,373 @@
+<Window x:Class="Ripetitore.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ripetitore" Width="1120" Height="740" MinWidth="900" MinHeight="620"
+        WindowStyle="None" Background="#05060A"
+        ResizeMode="CanResizeWithGrip" WindowStartupLocation="CenterScreen"
+        FontFamily="{StaticResource Display}" MouseMove="Window_MouseMove">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#FCEE0A"/>
+            <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Margin" Value="2,0,0,7"/>
+        </Style>
+        <Style x:Key="Sponsor" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontFamily" Value="{StaticResource Display}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid x:Name="g" RenderTransformOrigin="0.5,0.5">
+                            <Grid.RenderTransform><ScaleTransform x:Name="sc"/></Grid.RenderTransform>
+                            <Border x:Name="b" Background="{TemplateBinding Background}" Opacity="0.85">
+                                <Border.Effect><DropShadowEffect x:Name="glow" Color="{Binding Background.Color, RelativeSource={RelativeSource TemplatedParent}}" BlurRadius="8" ShadowDepth="0" Opacity="0.7"/></Border.Effect>
+                            </Border>
+                            <Polygon Points="0,0 8,0 8,8" Fill="#05060A" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock Text="{TemplateBinding Tag}" FontSize="13" HorizontalAlignment="Center" FontWeight="Bold" Margin="0,-2,0,-2"/>
+                                <ContentPresenter HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Opacity" Value="1"/>
+                                <Setter TargetName="b" Property="Effect">
+                                    <Setter.Value><DropShadowEffect Color="White" BlurRadius="20" ShadowDepth="0" Opacity="0.6"/></Setter.Value>
+                                </Setter>
+                                <Setter TargetName="g" Property="RenderTransform">
+                                    <Setter.Value><ScaleTransform ScaleX="1.06" ScaleY="1.06"/></Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="g" Property="RenderTransform">
+                                    <Setter.Value><ScaleTransform ScaleX="0.95" ScaleY="0.95"/></Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Hud" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#9900F0FF"/>
+            <Setter Property="FontFamily" Value="{StaticResource Mono}"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{StaticResource Bg}">
+        <Grid x:Name="Root" SizeChanged="Root_SizeChanged">
+            <Grid.RenderTransform><TranslateTransform x:Name="RootShake"/></Grid.RenderTransform>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 1+2. Mondo: città in ray tracing + modelli 3D, con post-processing (bloom, gocce, aberrazione) -->
+            <Grid x:Name="World" Grid.RowSpan="3" IsHitTestVisible="False" Background="Black">
+                <Rectangle x:Name="City" Fill="Black"/>
+                <Viewport3D x:Name="Scene" RenderOptions.EdgeMode="Aliased"/>
+            </Grid>
+
+            <!-- 3. Vignetta per leggere bene a sinistra -->
+            <Rectangle x:Name="Vignette" Grid.RowSpan="3" IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#E605060A" Offset="0"/>
+                        <GradientStop Color="#9905060A" Offset="0.33"/>
+                        <GradientStop Color="#0005060A" Offset="0.62"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+
+            <!-- 4. Faretto sul mouse -->
+            <Canvas Grid.RowSpan="3" IsHitTestVisible="False">
+                <Ellipse x:Name="Spot" Width="520" Height="520" Opacity="0.16">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#00F0FF" Offset="0"/>
+                            <GradientStop Color="#0000F0FF" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+            </Canvas>
+
+            <!-- 5. Scanline + linea di scansione che scende -->
+            <Rectangle Grid.RowSpan="3" IsHitTestVisible="False" Opacity="0.07">
+                <Rectangle.Fill>
+                    <DrawingBrush TileMode="Tile" Viewport="0,0,3,3" ViewportUnits="Absolute">
+                        <DrawingBrush.Drawing>
+                            <GeometryDrawing Brush="White" Geometry="M0,0 H3 V1 H0Z"/>
+                        </DrawingBrush.Drawing>
+                    </DrawingBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle x:Name="ScanLine" Grid.RowSpan="3" Height="120" VerticalAlignment="Top" IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#0000F0FF" Offset="0"/>
+                        <GradientStop Color="#1800F0FF" Offset="0.9"/>
+                        <GradientStop Color="#6000F0FF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+                <Rectangle.RenderTransform><TranslateTransform x:Name="ScanMove"/></Rectangle.RenderTransform>
+            </Rectangle>
+
+            <!-- 6. Squarcio glitch che appare a caso -->
+            <Rectangle x:Name="GlitchSlice" Grid.RowSpan="3" Height="14" VerticalAlignment="Top" IsHitTestVisible="False" Opacity="0">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#00FF003C" Offset="0"/>
+                        <GradientStop Color="#A0FF003C" Offset="0.3"/>
+                        <GradientStop Color="#A000F0FF" Offset="0.7"/>
+                        <GradientStop Color="#0000F0FF" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+                <Rectangle.RenderTransform><TranslateTransform x:Name="GlitchSliceMove"/></Rectangle.RenderTransform>
+            </Rectangle>
+
+            <!-- 7. HUD: staffe agli angoli -->
+            <Grid Grid.RowSpan="3" Margin="10" IsHitTestVisible="False">
+                <Path Data="M0,26 V0 H26" Stroke="#FCEE0A" StrokeThickness="2" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <Path Data="M0,0 H26 V26" Stroke="#FCEE0A" StrokeThickness="2" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,0,0"/>
+                <Path Data="M0,0 V26 H26" Stroke="#FF003C" StrokeThickness="2" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                <Path Data="M26,0 V26 H0" Stroke="#FF003C" StrokeThickness="2" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+            </Grid>
+
+            <!-- Barra titolo -->
+            <Grid Height="52" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseDown">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="26,0">
+                    <Grid Width="18" Height="18" RenderTransformOrigin="0.5,0.5">
+                        <Grid.RenderTransform><RotateTransform x:Name="LogoSpin"/></Grid.RenderTransform>
+                        <Path Data="M9,0 L18,9 L9,18 L0,9 Z" Stroke="#FCEE0A" StrokeThickness="2"/>
+                        <Path Data="M9,5 L13,9 L9,13 L5,9 Z" Fill="#FF003C"/>
+                        <Grid.Effect><DropShadowEffect Color="#FCEE0A" BlurRadius="12" ShadowDepth="0"/></Grid.Effect>
+                    </Grid>
+                    <TextBlock Text="RIPETITORE" Foreground="#FCEE0A" FontSize="15" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="// NEON EDITION" Foreground="#FF003C" FontSize="15" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    <Border Margin="14,0,0,0" BorderBrush="#00F0FF" BorderThickness="1" Padding="6,1" VerticalAlignment="Center">
+                        <TextBlock x:Name="Fps" Text="RT ON" Foreground="#00F0FF" FontFamily="{StaticResource Mono}" FontSize="10"/>
+                    </Border>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,16,0">
+                    <TextBlock x:Name="Clock" Style="{StaticResource Hud}" VerticalAlignment="Center" Margin="0,0,18,0" FontSize="11"/>
+                    <Button x:Name="ViewBtn" Style="{StaticResource Ghost}" Content="◈  VISTA CITTÀ" Click="View_Click" Margin="0,0,14,0" Height="30"/>
+                    <Button Style="{StaticResource Chrome}" Content="—" Click="Min_Click"/>
+                    <Button Style="{StaticResource Chrome}" Content="☐" Click="Max_Click"/>
+                    <Button Style="{StaticResource Chrome}" Content="✕" Click="Close_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <Grid x:Name="MainUi" Grid.Row="1" Margin="34,6,34,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="350"/>
+                    <ColumnDefinition Width="28"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Pannello controlli -->
+                <StackPanel x:Name="LeftPanel">
+                    <Grid>
+                        <TextBlock Text="RIPETI TUTTO." Foreground="#CCFF003C" FontSize="58" Margin="4,2,0,0">
+                            <TextBlock.RenderTransform><TranslateTransform x:Name="TitleR"/></TextBlock.RenderTransform>
+                        </TextBlock>
+                        <TextBlock Text="RIPETI TUTTO." Foreground="#CC00F0FF" FontSize="58" Margin="0,0,4,2">
+                            <TextBlock.RenderTransform><TranslateTransform x:Name="TitleC"/></TextBlock.RenderTransform>
+                        </TextBlock>
+                        <TextBlock Text="RIPETI TUTTO." FontSize="58">
+                            <TextBlock.Foreground>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FCEE0A" Offset="0"/>
+                                    <GradientStop x:Name="TitleShine" Color="#FFFFFF" Offset="0.5"/>
+                                    <GradientStop Color="#FCEE0A" Offset="1"/>
+                                </LinearGradientBrush>
+                            </TextBlock.Foreground>
+                        </TextBlock>
+                    </Grid>
+                    <TextBlock Text="&gt; modulo di ripetizione testo // v2.077" Foreground="#00F0FF" FontFamily="{StaticResource Mono}" FontSize="12" Margin="2,0,0,22"/>
+
+                    <TextBlock Text="[01] TESTO" Style="{StaticResource Label}"/>
+                    <TextBox x:Name="InputText" Style="{StaticResource Input}" Text="Ciao!" TextChanged="Input_Changed"/>
+
+                    <TextBlock Text="[02] QUANTE VOLTE" Style="{StaticResource Label}" Margin="2,18,0,7"/>
+                    <TextBox x:Name="CountText" Style="{StaticResource Input}" Text="1000" PreviewTextInput="Count_PreviewTextInput" TextChanged="Any_Changed"/>
+                    <WrapPanel Margin="0,10,0,0">
+                        <RadioButton Style="{StaticResource Chip}" GroupName="preset" Content="10" Checked="Preset_Checked"/>
+                        <RadioButton Style="{StaticResource Chip}" GroupName="preset" Content="100" Checked="Preset_Checked"/>
+                        <RadioButton Style="{StaticResource Chip}" GroupName="preset" Content="1000" Checked="Preset_Checked" IsChecked="True"/>
+                        <RadioButton Style="{StaticResource Chip}" GroupName="preset" Content="10000" Checked="Preset_Checked"/>
+                    </WrapPanel>
+
+                    <TextBlock Text="[03] SEPARATORE" Style="{StaticResource Label}" Margin="2,18,0,7"/>
+                    <WrapPanel>
+                        <RadioButton x:Name="SepLine" Style="{StaticResource Chip}" GroupName="sep" Content="A CAPO" IsChecked="True" Checked="Any_Changed"/>
+                        <RadioButton x:Name="SepSpace" Style="{StaticResource Chip}" GroupName="sep" Content="SPAZIO" Checked="Any_Changed"/>
+                        <RadioButton x:Name="SepComma" Style="{StaticResource Chip}" GroupName="sep" Content="VIRGOLA" Checked="Any_Changed"/>
+                    </WrapPanel>
+
+                    <CheckBox x:Name="Numbered" Content="NUMERA LE RIGHE" Margin="2,18,0,0" Checked="Any_Changed" Unchecked="Any_Changed"/>
+
+                    <Button x:Name="GenerateBtn" Style="{StaticResource Primary}" Content="GENERA  ▶" Margin="0,26,0,0" Click="Generate_Click"/>
+
+                    <!-- Sponsor: tutti portano allo stesso posto, ovviamente -->
+                    <TextBlock Text="[04] SOSTIENI IL PROGETTO" Style="{StaticResource Label}" Margin="2,22,0,7"/>
+                    <UniformGrid Columns="4">
+                        <Button Style="{StaticResource Sponsor}" Background="#0070BA" Content="PAYPAL" Tag="$" Click="Sponsor_Click" Margin="0,0,6,0"/>
+                        <Button Style="{StaticResource Sponsor}" Background="#FF424D" Content="PATREON" Tag="P" Click="Sponsor_Click" Margin="0,0,6,0"/>
+                        <Button Style="{StaticResource Sponsor}" Background="#29ABE0" Content="KO-FI" Tag="☕" Click="Sponsor_Click" Margin="0,0,6,0"/>
+                        <Button Style="{StaticResource Sponsor}" Background="#00C853" Content="EQUITY" Tag="↗" Click="Sponsor_Click"/>
+                    </UniformGrid>
+                </StackPanel>
+
+                <!-- Pannello risultato: vetro con angoli tagliati -->
+                <Grid x:Name="ResultCard" Grid.Column="2" RenderTransformOrigin="0.5,0.5">
+                    <Grid.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="CardScale"/>
+                            <SkewTransform x:Name="CardSkew"/>
+                        </TransformGroup>
+                    </Grid.RenderTransform>
+                    <Path Stretch="Fill" Data="M0,0 H0.152 L0.16,0.0096 V0.16 H0.008 L0,0.1504 Z" Fill="{StaticResource Card}" StrokeThickness="1.5">
+                        <Path.Stroke>
+                            <LinearGradientBrush x:Name="CardBorder" StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FCEE0A" Offset="0"/>
+                                <GradientStop Color="#2200F0FF" Offset="0.45"/>
+                                <GradientStop Color="#FF003C" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Path.Stroke>
+                    </Path>
+                    <!-- etichetta in alto -->
+                    <Border Background="#FCEE0A" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="22,-9,0,0" Padding="8,1">
+                        <TextBlock Text="OUTPUT // BUFFER" Foreground="#05060A" FontFamily="{StaticResource Mono}" FontSize="10" FontWeight="Bold"/>
+                    </Border>
+
+                    <Grid Margin="24,22,24,20">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid>
+                            <StackPanel>
+                                <TextBlock x:Name="BigCount" Text="0" FontSize="68" Foreground="#FCEE0A">
+                                    <TextBlock.Effect><DropShadowEffect x:Name="CountGlow" Color="#FCEE0A" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/></TextBlock.Effect>
+                                </TextBlock>
+                                <TextBlock x:Name="Stats" Text="RIPETIZIONI" Foreground="#00F0FF" FontFamily="{StaticResource Mono}" FontSize="12" Margin="2,-6,0,0"/>
+                            </StackPanel>
+                            <!-- telemetria finta -->
+                            <TextBlock x:Name="Telemetry" Style="{StaticResource Hud}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                       TextAlignment="Right" LineHeight="15"/>
+                        </Grid>
+
+                        <Grid Grid.Row="1" Margin="0,16,0,16">
+                            <Path Stretch="Fill" Data="M0,0 H0.16 V0.1552 L0.1568,0.16 H0 Z" Fill="{StaticResource Field}" Stroke="#3300F0FF" StrokeThickness="1"/>
+                            <TextBox x:Name="Output" IsReadOnly="True" TextWrapping="Wrap" Background="Transparent" BorderThickness="0"
+                                     Foreground="#C8F8FF" FontFamily="{StaticResource Mono}" FontSize="13" Padding="14,12"
+                                     VerticalScrollBarVisibility="Auto" SelectionBrush="#FF003C"/>
+                        </Grid>
+
+                        <Grid Grid.Row="2">
+                            <ProgressBar x:Name="SpeakProgress" Height="3" VerticalAlignment="Top" Margin="0,-10,0,0"
+                                         Background="#2200F0FF" BorderThickness="0" Foreground="#FCEE0A" Visibility="Collapsed"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,0,0">
+                                <Button x:Name="SpeakBtn" Style="{StaticResource Ghost}" Content="◉  LEGGI AD ALTA VOCE" Click="Speak_Click" Margin="0,0,10,0"/>
+                                <Button x:Name="SaveBtn" Style="{StaticResource Ghost}" Content="⇩  SALVA .TXT" Click="Save_Click" Margin="0,0,10,0"/>
+                                <Button x:Name="CopyBtn" Style="{StaticResource Ghost}" Content="⧉  COPIA" Click="Copy_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <!-- Ticker in basso -->
+            <Grid Grid.Row="2" Height="26" Background="#CC05060A" ClipToBounds="True">
+                <Rectangle Height="1" VerticalAlignment="Top" Fill="#FCEE0A" Opacity="0.6"/>
+                <TextBlock x:Name="Ticker" Foreground="#FCEE0A" FontFamily="{StaticResource Mono}" FontSize="11" VerticalAlignment="Center"
+                           Text="◆ NIGHT CITY NETWORK ◆ RIPETITORE ONLINE ◆ RAYMARCHING GPU ATTIVO ◆ RIFLESSI SU ASFALTO BAGNATO ◆ NEON VOLUMETRICI ◆ FILTRO ANTI-INSULTI ARMATO ◆ PIOGGIA: 100% ◆ BUONA RIPETIZIONE, CHOOM ◆">
+                    <TextBlock.RenderTransform><TranslateTransform x:Name="TickerMove"/></TextBlock.RenderTransform>
+                </TextBlock>
+            </Grid>
+
+            <!-- Particelle -->
+            <Canvas x:Name="Particles" Grid.RowSpan="3" IsHitTestVisible="False"/>
+
+            <!-- Toast -->
+            <Border x:Name="Toast" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,26"
+                    Background="#F005060A" BorderBrush="#FCEE0A" BorderThickness="1" Padding="18,9" Opacity="0" IsHitTestVisible="False">
+                <Border.Effect><DropShadowEffect Color="#FCEE0A" BlurRadius="22" ShadowDepth="0" Opacity="0.6"/></Border.Effect>
+                <TextBlock x:Name="ToastText" Foreground="#FCEE0A" FontFamily="{StaticResource Mono}" FontSize="13"/>
+            </Border>
+
+            <!-- Jumpscare anti-insulti -->
+            <Grid x:Name="Scare" Grid.RowSpan="3" Visibility="Collapsed" Opacity="0" MouseLeftButtonDown="Scare_Dismiss" Cursor="Hand">
+                <Rectangle>
+                    <Rectangle.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#C8FF1A1A" Offset="0"/>
+                            <GradientStop Color="#D05A0000" Offset="0.7"/>
+                            <GradientStop Color="#F0000000" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+                <Rectangle x:Name="Strobe" Fill="White" Opacity="0"/>
+                <TextBlock Text="⚠ VIOLAZIONE RILEVATA ⚠  ERRORE 0xRAZZ15M0  ⚠ ACCESSO NEGATO ⚠" Foreground="#FF003C" FontFamily="{StaticResource Mono}"
+                           FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,70,0,0"/>
+
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5">
+                    <StackPanel.RenderTransform><ScaleTransform x:Name="ScareScale"/></StackPanel.RenderTransform>
+
+                    <Canvas Width="240" Height="240" HorizontalAlignment="Center">
+                        <Ellipse Width="240" Height="240">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush GradientOrigin="0.35,0.3">
+                                    <GradientStop Color="#FFB04A" Offset="0"/>
+                                    <GradientStop Color="#FF3A1A" Offset="0.55"/>
+                                    <GradientStop Color="#A3000E" Offset="1"/>
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                            <Ellipse.Effect><DropShadowEffect Color="Red" BlurRadius="60" ShadowDepth="0" Opacity="1"/></Ellipse.Effect>
+                        </Ellipse>
+                        <Path Data="M178,40 l10,-6 m-10,6 l12,4 m-12,-4 l2,-12" Stroke="#7A0010" StrokeThickness="4" StrokeEndLineCap="Round" StrokeStartLineCap="Round"/>
+                        <Ellipse Canvas.Left="52" Canvas.Top="88" Width="52" Height="44" Fill="White"/>
+                        <Ellipse Canvas.Left="136" Canvas.Top="88" Width="52" Height="44" Fill="White"/>
+                        <Ellipse Canvas.Left="68" Canvas.Top="100" Width="20" Height="20" Fill="#1A0004">
+                            <Ellipse.RenderTransform><TranslateTransform x:Name="PupilL"/></Ellipse.RenderTransform>
+                        </Ellipse>
+                        <Ellipse Canvas.Left="152" Canvas.Top="100" Width="20" Height="20" Fill="#1A0004">
+                            <Ellipse.RenderTransform><TranslateTransform x:Name="PupilR"/></Ellipse.RenderTransform>
+                        </Ellipse>
+                        <Path Data="M44,70 L108,92" Stroke="#2A0006" StrokeThickness="14" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                        <Path Data="M196,70 L132,92" Stroke="#2A0006" StrokeThickness="14" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                        <Path Data="M70,182 Q120,148 170,182 L164,192 Q120,166 76,192 Z" Fill="#2A0006"/>
+                        <Path Data="M84,178 L156,178" Stroke="White" StrokeThickness="5" Opacity="0.85"/>
+                    </Canvas>
+
+                    <Grid HorizontalAlignment="Center" Margin="0,14,0,0">
+                        <TextBlock Text="EH NO." Foreground="#FF00E1FF" FontSize="110" Opacity="0.8">
+                            <TextBlock.RenderTransform><TranslateTransform x:Name="GlitchC"/></TextBlock.RenderTransform>
+                        </TextBlock>
+                        <TextBlock Text="EH NO." Foreground="#FFFF0040" FontSize="110" Opacity="0.8">
+                            <TextBlock.RenderTransform><TranslateTransform x:Name="GlitchR"/></TextBlock.RenderTransform>
+                        </TextBlock>
+                        <TextBlock Text="EH NO." Foreground="White" FontSize="110"/>
+                    </Grid>
+                    <TextBlock x:Name="ScareMsg" Text="Qui gli insulti razzisti non passano."
+                               Foreground="#FFE0E0" FontSize="26" HorizontalAlignment="Center" Margin="0,-4,0,0"/>
+                    <TextBlock Text="[ CLICCA PER CHIUDERE ]" Foreground="#FF9A9A" FontFamily="{StaticResource Mono}" FontSize="12" HorizontalAlignment="Center" Margin="0,24,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
