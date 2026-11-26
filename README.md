@@ -3,13 +3,20 @@
 # 🌃 RIPETITORE — RTX ON — 8K HDR ULTRA PRO MAX 🌃
 
 ### *Il primo ripetitore di testo al mondo con ray tracing in tempo reale.*
-### *Sì, avete letto bene. Ripete il testo. In ray tracing.*
 
-[![Fatto a mano](https://img.shields.io/badge/FATTO%20A%20MANO-100%25-FCEE0A?style=for-the-badge&labelColor=05060A)](#-fatto-a-mano-senza-ai)
-[![Zero AI](https://img.shields.io/badge/AI%20USATA-0%25-FF003C?style=for-the-badge&labelColor=05060A)](#-fatto-a-mano-senza-ai)
-[![Amore](https://img.shields.io/badge/AMORE-∞-FF5CC8?style=for-the-badge&labelColor=05060A)](#-fatto-a-mano-senza-ai)
+[![C#](https://img.shields.io/badge/C%23-12-239120?style=for-the-badge&logo=csharp&logoColor=white)](#-installazione)
+[![.NET](https://img.shields.io/badge/.NET-8-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](#-installazione)
+[![WPF](https://img.shields.io/badge/UI-WPF-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#-installazione)
+[![HLSL](https://img.shields.io/badge/SHADER-HLSL%20ps__3__0-05060A?style=for-the-badge&logo=directx&logoColor=white)](#-caratteristiche)
+[![DirectX](https://img.shields.io/badge/DirectX-9-107C10?style=for-the-badge&logo=xbox&logoColor=white)](#-requisiti-di-sistema)
+
+[![Amore](https://img.shields.io/badge/AMORE-100%25-FF5CC8?style=for-the-badge&labelColor=05060A)](#-fatto-a-mano-senza-ai)
 [![RTX](https://img.shields.io/badge/RTX-ON-00F0FF?style=for-the-badge&labelColor=05060A&logo=nvidia)](#-caratteristiche)
-[![FPS](https://img.shields.io/badge/FPS-20-FCEE0A?style=for-the-badge&labelColor=05060A)](#-requisiti-di-sistema)
+[![Ray tracing](https://img.shields.io/badge/RAY%20TRACING-TEMPO%20REALE-FCEE0A?style=for-the-badge&labelColor=05060A)](#-caratteristiche)
+[![Build](https://img.shields.io/badge/BUILD-PASSING-00C853?style=for-the-badge&labelColor=05060A)](#-installazione)
+[![Bug](https://img.shields.io/badge/BUG-0-00C853?style=for-the-badge&labelColor=05060A)](#-caratteristiche)
+[![Uptime](https://img.shields.io/badge/UPTIME-100%25-00F0FF?style=for-the-badge&labelColor=05060A)](#-caratteristiche)
+[![Made in Italy](https://img.shields.io/badge/MADE%20IN-ITALY%20🇮🇹-FF003C?style=for-the-badge&labelColor=05060A)](#-investi-nella-startup)
 
 <br>
 
