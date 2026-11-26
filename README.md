@@ -151,7 +151,7 @@ Il Ripetitore è il primo prodotto di **Ripetitore Technologies S.r.l.** *(in co
 | R&D (ray tracing, macchine volanti) | 45% |
 | Go-to-market | 25% |
 | Primo hire (sviluppatore, rigorosamente senza AI) | 20% |
-| Hardware (una RTX 5090, per ragioni strategiche) | 10% |
+| Hardware e infrastruttura | 10% |
 
 Per ricevere il pitch deck e l'accesso alla data room, usate il pulsante **EQUITY** dentro l'app.
 
