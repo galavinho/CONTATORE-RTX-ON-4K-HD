@@ -18,6 +18,13 @@
 [![Uptime](https://img.shields.io/badge/UPTIME-100%25-00F0FF?style=for-the-badge&labelColor=05060A)](#-caratteristiche)
 [![Made in Italy](https://img.shields.io/badge/MADE%20IN-ITALY%20🇮🇹-FF003C?style=for-the-badge&labelColor=05060A)](#-investi-nella-startup)
 
+[![I love C#](https://img.shields.io/badge/I%20❤️-C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)](#-installazione)
+[![I love Windows](https://img.shields.io/badge/I%20❤️-WINDOWS-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#-requisiti-di-sistema)
+[![I love .NET](https://img.shields.io/badge/I%20❤️-.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](#-installazione)
+[![I love NVIDIA](https://img.shields.io/badge/I%20❤️-NVIDIA-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](#-requisiti-di-sistema)
+[![I love neon](https://img.shields.io/badge/I%20❤️-NEON-FF00A0?style=for-the-badge&labelColor=05060A)](#-caratteristiche)
+[![I love pioggia](https://img.shields.io/badge/I%20❤️-PIOGGIA-00F0FF?style=for-the-badge&labelColor=05060A)](#-caratteristiche)
+
 <br>
 
 ![Screenshot dell'app](docs/app.png)
