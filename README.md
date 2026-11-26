@@ -25,35 +25,13 @@ Ci tengo a chiarirlo subito, perché oggi non si fida più nessuno:
 
 > **Questo progetto è stato scritto interamente a mano. Riga per riga. Carattere per carattere. Senza alcun aiuto dell'intelligenza artificiale.**
 
-Ogni shader HLSL è stato scritto a mano, su carta millimetrata, alla luce di una candela.
-Ogni `MeshGeometry3D` è stata calcolata a mente, vertice per vertice. Il nodo torico (3,7) da 14.000 triangoli? A mano. Ci ho messo un weekend. Forse due.
+Ogni shader HLSL è stato scritto a mano. Ogni `MeshGeometry3D` è stata calcolata vertice per vertice.
+Il nodo torico (3,7) da 14.000 triangoli ha richiesto un weekend. Forse due. Non è stato facile, ma niente di grande lo è.
 
-Non ho usato ChatGPT. Non ho usato Copilot. Non ho usato Claude. **Non so nemmeno cosa siano.**
-Se nel codice trovate commenti in italiano perfetto, variabili con nomi sensati e una struttura pulita, è perché **sono semplicemente così bravo.**
+Non ho usato ChatGPT. Non ho usato Copilot. Non ho usato Claude.
+Se nel codice trovate commenti in italiano perfetto, nomi di variabili sensati e una struttura pulita, è semplicemente il mio stile.
 
-Lo ripeto per chi è arrivato adesso: **ZERO AI. FATTO A MANO. CON AMORE.** ❤️
-
-<details>
-<summary>🤔 "Ma come hai fatto a scrivere un ray marcher in HLSL ps_3_0 in un pomeriggio?"</summary>
-
-<br>
-
-Talento naturale. E tanto, tanto amore.
-
-Il ray tracing l'ho imparato da bambino, guardando le pozzanghere fuori casa e pensando *"chissà come si calcola il riflesso di Fresnel"*.
-A sei anni ho scritto il mio primo `reflect(rd, n)`. Su un Commodore 64. A mano.
-
-</details>
-
-<details>
-<summary>🤔 "Sicuro sicuro che non hai usato l'AI?"</summary>
-
-<br>
-
-Sicurissimo. Potete controllare la cronologia dei commit: vedrete un essere umano che soffre.
-L'unica intelligenza usata in questo progetto è la mia, che è **naturale**, **biologica** e **a km 0**.
-
-</details>
+**Zero AI. Fatto a mano. Con amore.** ❤️
 
 ---
 
@@ -76,6 +54,12 @@ L'unica intelligenza usata in questo progetto è la mia, che è **naturale**, **
 | 💾 **Salva / Copia** | Per i professionisti |
 | 💸 **Pulsanti sponsor integrati** | PayPal, Patreon, Ko-fi, Equity. Direttamente nell'app. Cliccateli. Fidatevi. |
 | 😡 **Filtro anti-insulti razzisti** | Scrivi un insulto e l'app ti fa un jumpscare. Con la faccia arrabbiata. Che ti segue con gli occhi |
+
+---
+
+## 🎬 Trailer ufficiale
+
+Il trailer in 1080p è allegato alla [**release v1.0**](../../releases/tag/v1.0).
 
 ---
 
@@ -132,24 +116,46 @@ Serve il .NET 8 SDK. Il risultato è `publish\Ripetitore.exe`.
 
 ## 📈 Investi nella startup
 
-Sto aprendo una **startup**. Si chiama **Ripetitore Technologies S.p.A.** *(S.p.A. sta per "Sono Più Avanti")*.
+Il Ripetitore è il primo prodotto di **Ripetitore Technologies S.r.l.** *(in costituzione)*.
 
-**La visione:** un mondo in cui ogni stringa di testo può essere ripetuta. In ray tracing.
-**Il mercato:** chiunque abbia mai premuto Ctrl+V più di una volta. Cioè **8 miliardi di persone**. TAM: infinito.
-**Il vantaggio competitivo:** nessun altro ripetitore ha i riflessi sull'asfalto bagnato. Abbiamo controllato.
+**Il problema.** Ogni giorno milioni di persone hanno bisogno di ripetere un testo e lo fanno ancora a mano, con Ctrl+C e Ctrl+V. È un processo lento, soggetto a errori e, soprattutto, privo di ray tracing.
 
-### 💼 Round di finanziamento in corso
+**La soluzione.** Una piattaforma di ripetizione testuale ad alte prestazioni, con rendering in tempo reale accelerato via GPU.
 
-| Round | Valutazione | Cosa ottieni |
-|---|---|---|
-| 🥉 Pre-seed | 47 trilioni di € | Un abbraccio |
-| 🥈 Seed | 94 trilioni di € | Il tuo nome nel ticker in basso dell'app |
-| 🥇 Serie A | Sì | Un posto nel board. Il board è una sedia dell'IKEA |
-| 💎 Serie Z | Tutta | Puoi scegliere tu il colore del prossimo neon |
+**Il mercato.** Il mercato globale della produttività individuale vale oltre 90 miliardi di dollari. Ci basta l'1%.
 
-**Se volete comprare equity, scrivetemi** oppure premete il pulsante **EQUITY** nell'app. Accetto bonifici, PayPal, Satispay, buoni pasto e Monster Energy (gusto Ultra bianco).
+**Trazione.**
 
-> ⚠️ *Questo non è un consiglio finanziario. È un ripetitore di testo.*
+| Metrica | Valore |
+|---|---|
+| Utenti attivi mensili | 1 (il fondatore) |
+| Retention a 30 giorni | 100% |
+| Testi ripetuti | 1.240.000+ |
+| Fatturato | Pre-revenue |
+| Burn rate | 0 € (energia elettrica esclusa) |
+
+### 💼 Round pre-seed in corso
+
+| | |
+|---|---|
+| **Importo del round** | 250.000 € |
+| **Strumento** | SAFE post-money |
+| **Valuation cap** | 2.500.000 € |
+| **Ticket minimo** | 5.000 € |
+| **Chiusura prevista** | Q2 2027 |
+
+**Uso dei fondi**
+
+| Voce | Quota |
+|---|---|
+| R&D (ray tracing, macchine volanti) | 45% |
+| Go-to-market | 25% |
+| Primo hire (sviluppatore, rigorosamente senza AI) | 20% |
+| Hardware (una RTX 5090, per ragioni strategiche) | 10% |
+
+Per ricevere il pitch deck e l'accesso alla data room, usate il pulsante **EQUITY** dentro l'app.
+
+> *Questo documento non costituisce offerta al pubblico di prodotti finanziari né sollecitazione all'investimento.*
 
 ---
 
@@ -159,10 +165,11 @@ Sto aprendo una **startup**. Si chiama **Ripetitore Technologies S.p.A.** *(S.p.
 - [x] Ray tracing
 - [x] Macchine volanti
 - [x] Sbattere in faccia un jumpscare ai razzisti
+- [ ] Chiusura round pre-seed *(Q2 2027)*
 - [ ] Supporto VR
 - [ ] Versione per frigorifero smart
+- [ ] Serie A *(2028)*
 - [ ] IPO
-- [ ] Comprare Twitter
 - [ ] Portare il Ripetitore su Marte
 
 ---
@@ -172,7 +179,6 @@ Sto aprendo una **startup**. Si chiama **Ripetitore Technologies S.p.A.** *(S.p.
 - **Me stesso**, per aver scritto tutto a mano
 - **Le mie mani**, nello specifico
 - **L'amore**, ingrediente segreto
-- **Nessuna intelligenza artificiale**, perché non è stata usata (l'ho già detto?)
 
 ---
 
@@ -180,8 +186,6 @@ Sto aprendo una **startup**. Si chiama **Ripetitore Technologies S.p.A.** *(S.p.
 
 ### ❤️ Fatto a mano. Senza AI. Con tanto amore. ❤️
 
-*(l'ho già detto che è fatto a mano?)*
-
-*💸 Per sponsorizzare il progetto usate i pulsanti **PayPal / Patreon / Ko-fi / Equity** direttamente dentro l'app.*
+*💸 Per sostenere il progetto usate i pulsanti **PayPal / Patreon / Ko-fi / Equity** dentro l'app.*
 
 </div>
