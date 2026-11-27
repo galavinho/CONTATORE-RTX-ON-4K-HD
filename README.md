@@ -73,7 +73,13 @@ If you find flawless comments in Italian, sensible variable names and a clean st
 
 ## 🎬 Official trailer
 
-Coming soon on YouTube.
+<div align="center">
+
+[![Watch the official trailer on YouTube](docs/trailer-thumbnail.jpg)](https://youtu.be/RuqGClJ1WyE)
+
+**[▶️ Watch the official trailer on YouTube](https://youtu.be/RuqGClJ1WyE)**
+
+</div>
 
 ---
 
