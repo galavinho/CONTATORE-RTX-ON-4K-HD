@@ -63,7 +63,7 @@ public partial class MainWindow : Window
         if (!Environment.GetCommandLineArgs().Contains("--demo")) return;
         Topmost = true;
         _demo = true;
-        Title = "RipetitoreDemo";
+        Title = "RepeaterDemo";
         var center = new Point(ActualWidth / 2, ActualHeight / 2);
         async Task MoveMouse(Point to, int ms)
         {
@@ -93,7 +93,7 @@ public partial class MainWindow : Window
         _mouse = center;
         await Task.Delay(2500);                                     // intro: camera che arriva
         await MoveMouse(InputText.TranslatePoint(new Point(120, 20), Root), 900);
-        await Type("Ciao mondo!");
+        await Type("Hello world!");
         await Task.Delay(400);
         CountText.Text = "10000";
         await MoveMouse(GenerateBtn.TranslatePoint(new Point(170, 27), Root), 900);
@@ -117,7 +117,7 @@ public partial class MainWindow : Window
         for (int k = 0; k < 40; k++) { await MoveMouse(new Point(center.X + Math.Sin(k) * 260, center.Y + Math.Cos(k * 1.3) * 160), 90); }
         Scare_Dismiss(this, null!);
         await Task.Delay(1500);
-        InputText.Text = "Fatto a mano. Senza AI.";
+        InputText.Text = "Handmade. No AI.";
         Generate();
         await Task.Delay(3000);
         Close();
@@ -167,7 +167,7 @@ public partial class MainWindow : Window
             var at = fe.TranslatePoint(new Point(fe.ActualWidth / 2, fe.ActualHeight / 2), Root);
             Explode(at, 50, new[] { Color.FromRgb(0x00, 0xC8, 0x53), Color.FromRgb(0xFC, 0xEE, 0x0A), Colors.White });
         }
-        ShowToast("Grazie per il supporto, choom 💸");
+        ShowToast("Thanks for the support, choom 💸");
         try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(SponsorUrl) { UseShellExecute = true }); } catch { }
     }
 
@@ -183,7 +183,7 @@ public partial class MainWindow : Window
             el.BeginAnimation(OpacityProperty, new DoubleAnimation(on ? 0 : 1, d));
             el.IsHitTestVisible = el == MainUi && !on;
         }
-        ViewBtn.Content = on ? "◈  TORNA ALL'APP" : "◈  VISTA CITTÀ";
+        ViewBtn.Content = on ? "◈  BACK TO APP" : "◈  CITY VIEW";
     }
 
     private void Min_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
@@ -450,7 +450,7 @@ public partial class MainWindow : Window
 
     private void Any_Changed(object sender, RoutedEventArgs e)
     {
-        if (GenerateBtn != null) GenerateBtn.Content = "GENERA  ▶";
+        if (GenerateBtn != null) GenerateBtn.Content = "GENERATE  ▶";
     }
 
     private void Input_Changed(object sender, TextChangedEventArgs e)
@@ -470,7 +470,7 @@ public partial class MainWindow : Window
         {
             n = MaxCount;
             CountText.Text = n.ToString();
-            ShowToast($"Massimo {MaxCount:N0}");
+            ShowToast($"Maximum {MaxCount:N0}");
         }
         return n;
     }
@@ -485,7 +485,7 @@ public partial class MainWindow : Window
     private void Generate()
     {
         var text = InputText.Text;
-        if (string.IsNullOrWhiteSpace(text)) { ShowToast("Scrivi prima un testo"); return; }
+        if (string.IsNullOrWhiteSpace(text)) { ShowToast("Type some text first"); return; }
         if (SlurFilter.Contains(text)) { Jumpscare(); return; }
 
         var n = ReadCount();
@@ -502,12 +502,12 @@ public partial class MainWindow : Window
         Output.Text = sb.ToString();
         Output.ScrollToHome();
 
-        Stats.Text = $"RIPETIZIONI // {Output.Text.Length:N0} CARATTERI // {Encoding.UTF8.GetByteCount(Output.Text) / 1024.0:0.0} KB";
+        Stats.Text = $"REPETITIONS // {Output.Text.Length:N0} CHARACTERS // {Encoding.UTF8.GetByteCount(Output.Text) / 1024.0:0.0} KB";
         AnimateCount(n);
         _scene.SetText(text);
         _scene.Burst();
         _glitchAmt = Math.Max(_glitchAmt, 0.55);
-        GenerateBtn.Content = "RIGENERA  ↻";
+        GenerateBtn.Content = "REGENERATE  ↻";
 
         if (IsLoaded && GenerateBtn.IsVisible)
         {
@@ -542,18 +542,18 @@ public partial class MainWindow : Window
     {
         if (Output.Text.Length == 0) return;
         Clipboard.SetText(Output.Text);
-        ShowToast("Copiato negli appunti ✓");
+        ShowToast("Copied to clipboard ✓");
         _scene.Pulse();
     }
 
     private void Save_Click(object sender, RoutedEventArgs e)
     {
         if (Output.Text.Length == 0) return;
-        var dlg = new SaveFileDialog { Filter = "Testo (*.txt)|*.txt", FileName = "ripetizioni.txt" };
+        var dlg = new SaveFileDialog { Filter = "Text (*.txt)|*.txt", FileName = "repetitions.txt" };
         if (dlg.ShowDialog(this) == true)
         {
             System.IO.File.WriteAllText(dlg.FileName, Output.Text, Encoding.UTF8);
-            ShowToast("Salvato ✓");
+            ShowToast("Saved ✓");
         }
     }
 
@@ -562,17 +562,17 @@ public partial class MainWindow : Window
         if (_speakCts != null) { StopSpeaking(); return; }
 
         var text = InputText.Text;
-        if (string.IsNullOrWhiteSpace(text)) { ShowToast("Scrivi prima un testo"); return; }
+        if (string.IsNullOrWhiteSpace(text)) { ShowToast("Type some text first"); return; }
         if (SlurFilter.Contains(text)) { Jumpscare(); return; }
         var n = ReadCount();
 
         _synth ??= new SpeechSynthesizer();
-        var it = _synth.GetInstalledVoices().FirstOrDefault(v => v.Enabled && v.VoiceInfo.Culture.TwoLetterISOLanguageName == "it");
+        var it = _synth.GetInstalledVoices().FirstOrDefault(v => v.Enabled && v.VoiceInfo.Culture.TwoLetterISOLanguageName == "en");
         if (it != null) _synth.SelectVoice(it.VoiceInfo.Name);
 
         _speakCts = new CancellationTokenSource();
         var token = _speakCts.Token;
-        SpeakBtn.Content = "■  FERMA";
+        SpeakBtn.Content = "■  STOP";
         SpeakProgress.Visibility = Visibility.Visible;
         SpeakProgress.Maximum = n;
         SpeakProgress.Value = 0;
@@ -598,7 +598,7 @@ public partial class MainWindow : Window
         {
             _speakCts?.Dispose();
             _speakCts = null;
-            SpeakBtn.Content = "◉  LEGGI AD ALTA VOCE";
+            SpeakBtn.Content = "◉  READ ALOUD";
             SpeakProgress.Visibility = Visibility.Collapsed;
         }
     }
@@ -606,7 +606,7 @@ public partial class MainWindow : Window
     private void StopSpeaking()
     {
         _speakCts?.Cancel();
-        ShowToast("Lettura fermata");
+        ShowToast("Reading stopped");
     }
 
     protected override void OnClosed(EventArgs e)
@@ -622,10 +622,10 @@ public partial class MainWindow : Window
 
     private static readonly string[] AngryLines =
     {
-        "Qui gli insulti razzisti non passano.",
-        "Seriamente? Riprova con un testo decente.",
-        "No. Nemmeno una volta, figuriamoci diecimila.",
-        "L'app si rifiuta. Scrivi altro.",
+        "Racist slurs do not get through here.",
+        "Seriously? Try again with decent text.",
+        "No. Not even once, let alone ten thousand times.",
+        "The app refuses. Write something else.",
     };
 
     private void Jumpscare()

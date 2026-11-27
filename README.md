@@ -1,205 +1,202 @@
 <div align="center">
 
-# 🌃 RIPETITORE — RTX ON — 8K HDR ULTRA PRO MAX 🌃
+# 🌃 REPEATER — RTX ON — 8K HDR ULTRA PRO MAX 🌃
 
-### *Il primo ripetitore di testo al mondo con ray tracing in tempo reale.*
+### *The world's first text repeater with real-time ray tracing.*
 
-[![C#](https://img.shields.io/badge/C%23-12-239120?style=for-the-badge&logo=csharp&logoColor=white)](#-installazione)
-[![.NET](https://img.shields.io/badge/.NET-8-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](#-installazione)
-[![WPF](https://img.shields.io/badge/UI-WPF-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#-installazione)
-[![HLSL](https://img.shields.io/badge/SHADER-HLSL%20ps__3__0-05060A?style=for-the-badge&logo=directx&logoColor=white)](#-caratteristiche)
-[![DirectX](https://img.shields.io/badge/DirectX-9-107C10?style=for-the-badge&logo=xbox&logoColor=white)](#-requisiti-di-sistema)
+[![C#](https://img.shields.io/badge/C%23-12-239120?style=for-the-badge&logo=csharp&logoColor=white)](#-installation)
+[![.NET](https://img.shields.io/badge/.NET-8-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](#-installation)
+[![WPF](https://img.shields.io/badge/UI-WPF-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#-installation)
+[![HLSL](https://img.shields.io/badge/SHADER-HLSL%20ps__3__0-05060A?style=for-the-badge&logo=directx&logoColor=white)](#-features)
+[![DirectX](https://img.shields.io/badge/DirectX-9-107C10?style=for-the-badge&logo=xbox&logoColor=white)](#-system-requirements)
 
-[![Amore](https://img.shields.io/badge/AMORE-100%25-FF5CC8?style=for-the-badge&labelColor=05060A)](#-fatto-a-mano-senza-ai)
-[![RTX](https://img.shields.io/badge/RTX-ON-00F0FF?style=for-the-badge&labelColor=05060A&logo=nvidia)](#-caratteristiche)
-[![Ray tracing](https://img.shields.io/badge/RAY%20TRACING-TEMPO%20REALE-FCEE0A?style=for-the-badge&labelColor=05060A)](#-caratteristiche)
-[![Build](https://img.shields.io/badge/BUILD-PASSING-00C853?style=for-the-badge&labelColor=05060A)](#-installazione)
-[![Bug](https://img.shields.io/badge/BUG-0-00C853?style=for-the-badge&labelColor=05060A)](#-caratteristiche)
-[![Uptime](https://img.shields.io/badge/UPTIME-100%25-00F0FF?style=for-the-badge&labelColor=05060A)](#-caratteristiche)
-[![Made in Italy](https://img.shields.io/badge/MADE%20IN-ITALY%20🇮🇹-FF003C?style=for-the-badge&labelColor=05060A)](#-investi-nella-startup)
+[![Love](https://img.shields.io/badge/LOVE-100%25-FF5CC8?style=for-the-badge&labelColor=05060A)](#-handmade-no-ai)
+[![RTX](https://img.shields.io/badge/RTX-ON-00F0FF?style=for-the-badge&labelColor=05060A&logo=nvidia)](#-features)
+[![Ray tracing](https://img.shields.io/badge/RAY%20TRACING-REAL%20TIME-FCEE0A?style=for-the-badge&labelColor=05060A)](#-features)
+[![Build](https://img.shields.io/badge/BUILD-PASSING-00C853?style=for-the-badge&labelColor=05060A)](#-installation)
+[![Bugs](https://img.shields.io/badge/BUGS-0-00C853?style=for-the-badge&labelColor=05060A)](#-features)
+[![Uptime](https://img.shields.io/badge/UPTIME-100%25-00F0FF?style=for-the-badge&labelColor=05060A)](#-features)
+[![Made in Italy](https://img.shields.io/badge/MADE%20IN-ITALY%20🇮🇹-FF003C?style=for-the-badge&labelColor=05060A)](#-invest-in-the-startup)
 
-[![I love C#](https://img.shields.io/badge/I%20❤️-C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)](#-installazione)
-[![I love Windows](https://img.shields.io/badge/I%20❤️-WINDOWS-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#-requisiti-di-sistema)
-[![I love .NET](https://img.shields.io/badge/I%20❤️-.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](#-installazione)
-[![I love NVIDIA](https://img.shields.io/badge/I%20❤️-NVIDIA-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](#-requisiti-di-sistema)
-[![I love neon](https://img.shields.io/badge/I%20❤️-NEON-FF00A0?style=for-the-badge&labelColor=05060A)](#-caratteristiche)
-[![I love pioggia](https://img.shields.io/badge/I%20❤️-PIOGGIA-00F0FF?style=for-the-badge&labelColor=05060A)](#-caratteristiche)
+[![I love C#](https://img.shields.io/badge/I%20❤️-C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)](#-installation)
+[![I love Windows](https://img.shields.io/badge/I%20❤️-WINDOWS-0078D4?style=for-the-badge&logo=windows&logoColor=white)](#-system-requirements)
+[![I love .NET](https://img.shields.io/badge/I%20❤️-.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](#-installation)
+[![I love NVIDIA](https://img.shields.io/badge/I%20❤️-NVIDIA-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](#-system-requirements)
+[![I love neon](https://img.shields.io/badge/I%20❤️-NEON-FF00A0?style=for-the-badge&labelColor=05060A)](#-features)
+[![I love rain](https://img.shields.io/badge/I%20❤️-RAIN-00F0FF?style=for-the-badge&labelColor=05060A)](#-features)
 
 <br>
 
-![Screenshot dell'app](docs/app.png)
+![App screenshot](docs/app.png)
 
 </div>
 
 ---
 
-## ✋ Fatto a mano, senza AI
+## ✋ Handmade, no AI
 
-Ci tengo a chiarirlo subito, perché oggi non si fida più nessuno:
+I want to make this clear right away, because nobody trusts anybody anymore these days:
 
-> **Questo progetto è stato scritto interamente a mano. Riga per riga. Carattere per carattere. Senza alcun aiuto dell'intelligenza artificiale.**
+> **This project was written entirely by hand. Line by line. Character by character. Without any help from artificial intelligence.**
 
-Ogni shader HLSL è stato scritto a mano. Ogni `MeshGeometry3D` è stata calcolata vertice per vertice.
-Il nodo torico (3,7) da 14.000 triangoli ha richiesto un weekend. Forse due. Non è stato facile, ma niente di grande lo è.
+Every HLSL shader was written by hand. Every `MeshGeometry3D` was computed vertex by vertex.
+The (3,7) torus knot with 14,000 triangles took a weekend. Maybe two. It wasn't easy, but nothing great ever is.
 
-Non ho usato ChatGPT. Non ho usato Copilot. Non ho usato Claude.
-Se nel codice trovate commenti in italiano perfetto, nomi di variabili sensati e una struttura pulita, è semplicemente il mio stile.
+I did not use ChatGPT. I did not use Copilot. I did not use Claude.
+If you find flawless comments in Italian, sensible variable names and a clean structure in the code, that's simply my style.
 
-**Zero AI. Fatto a mano. Con amore.** ❤️
+**Zero AI. Handmade. With love.** ❤️
 
 ---
 
-## 🚀 Caratteristiche
+## 🚀 Features
 
 | | |
 |---|---|
-| 🔁 **Ripete il testo** | Da 1 a 100.000 volte. La funzionalità principale. Rivoluzionaria. |
-| 🌧️ **Città cyberpunk in ray tracing** | Ray marching sulla GPU, fatto a mano |
-| 🪞 **Riflessi in ray tracing** | Asfalto bagnato, sfere cromate, vetrate. Fino a 3 rimbalzi della luce |
-| 🚗 **Macchine volanti** | Modelli 3D con propulsori, fari, scie, luce sotto la scocca. C'è anche la polizia con la sirena |
-| 🚁 **Droni** | Con le eliche che girano. Davvero. Guardate. |
-| 🧬 **Doppia elica di DNA** | Perché no |
-| 💎 **Nucleo a punte con giroscopio** | Pulsa come un cuore. Il mio cuore. Che ha scritto tutto a mano. |
-| ⚡ **Fulmini** | Doppio lampo ogni tanto, come nei film |
-| 🌌 **Ologramma gigante nel cielo** | La megacorp vi osserva |
-| 💧 **Gocce sull'obiettivo** | Rifrangono l'immagine. Bagnato come la mia fronte mentre scrivevo questi shader a mano |
-| ✨ **Bloom, aberrazione cromatica, glitch** | Su tutta la finestra. Anche sul testo. Soprattutto sul testo |
-| 🗣️ **Lettura ad alta voce** | Fa dire al PC il tuo testo 10.000 volte. I vicini ringraziano |
-| 💾 **Salva / Copia** | Per i professionisti |
-| 💸 **Pulsanti sponsor integrati** | PayPal, Patreon, Ko-fi, Equity. Direttamente nell'app. Cliccateli. Fidatevi. |
-| 😡 **Filtro anti-insulti razzisti** | Scrivi un insulto e l'app ti fa un jumpscare. Con la faccia arrabbiata. Che ti segue con gli occhi |
+| 🔁 **Repeats text** | From 1 to 100,000 times. The core feature. Revolutionary. |
+| 🌧️ **Ray-traced cyberpunk city** | GPU ray marching, handmade |
+| 🪞 **Ray-traced reflections** | Wet asphalt, chrome spheres, glass facades. Up to 3 light bounces |
+| 🚗 **Flying cars** | 3D models with thrusters, headlights, light trails and underglow. There's even a police car with a siren |
+| 🚁 **Drones** | With spinning propellers. Really. Look. |
+| 🧬 **DNA double helix** | Why not |
+| 💎 **Spiky core with gyroscope** | It beats like a heart. My heart. Which wrote everything by hand. |
+| ⚡ **Lightning** | A double flash every now and then, like in the movies |
+| 🌌 **Giant hologram in the sky** | The megacorp is watching you |
+| 💧 **Raindrops on the lens** | They refract the image. Wet like my forehead while I was writing these shaders by hand |
+| ✨ **Bloom, chromatic aberration, glitch** | On the whole window. Even on the text. Especially on the text |
+| 🗣️ **Read aloud** | Makes your PC say your text 10,000 times. The neighbours say thanks |
+| 💾 **Save / Copy** | For professionals |
+| 💸 **Built-in sponsor buttons** | PayPal, Patreon, Ko-fi, Equity. Right inside the app. Click them. Trust me. |
+| 😡 **Anti-racist-slur filter** | Type a slur and the app jumpscares you. With an angry face. That follows you with its eyes |
 
 ---
 
-## 🎬 Trailer ufficiale
+## 🎬 Official trailer
 
-In arrivo su YouTube.
+Coming soon on YouTube.
 
 ---
 
-## 📸 Screenshot
+## 📸 Screenshots
 
 <div align="center">
 
-### Riflessi in ray tracing sull'asfalto bagnato
-![Riflessi](docs/riflessi.png)
+### Ray-traced reflections on wet asphalt
+![Reflections](docs/reflections.png)
 
-### Ray tracing + post-processing
-![Ray tracing](docs/raytracing.png)
+### Chaos mode (everything on)
+![Chaos](docs/chaos.png)
 
-### Modalità caos (tutto acceso)
-![Caos](docs/caos.png)
-
-### Cosa succede se scrivi un insulto razzista
+### What happens if you type a racist slur
 ![Jumpscare](docs/jumpscare.png)
 
 </div>
 
 ---
 
-## 💻 Requisiti di sistema
+## 💻 System requirements
 
-| | Minimi | Consigliati |
+| | Minimum | Recommended |
 |---|---|---|
-| **Sistema** | Windows 10 | Windows 11 |
-| **Scheda video** | Qualunque cosa con DirectX 9 | RTX 2070 o superiore |
+| **OS** | Windows 10 | Windows 11 |
+| **Graphics card** | Anything with DirectX 9 | RTX 2070 or better |
 | **RAM** | 4 GB | 64 GB |
-| **FPS attesi** | 20 | 20 |
-| **Scopo reale** | Ripetere del testo | Ripetere del testo |
+| **Expected FPS** | 20 | 20 |
+| **Actual purpose** | Repeating text | Repeating text |
 
 ---
 
-## 📦 Installazione
+## 📦 Installation
 
-1. Vai nelle [**Releases**](../../releases)
-2. Scarica `Ripetitore.exe`
-3. Doppio clic
-4. Ammira
+1. Go to [**Releases**](../../releases)
+2. Download `Repeater-v1.0-win-x64.zip` and extract `Repeater.exe`
+3. Double-click
+4. Admire
 
-Non serve installare niente: è un exe unico con .NET già dentro.
+Nothing to install: it's a single exe with .NET already inside.
 
-### Compilare dal codice
+### Building from source
 
 ```powershell
 dotnet publish -c Release -o publish
 ```
 
-Serve il .NET 8 SDK. Il risultato è `publish\Ripetitore.exe`.
+Requires the .NET 8 SDK. The output is `publish\Repeater.exe`.
 
 ---
 
-## 📈 Investi nella startup
+## 📈 Invest in the startup
 
-Il Ripetitore è il primo prodotto di **Ripetitore Technologies S.r.l.** *(in costituzione)*.
+Repeater is the first product of **Repeater Technologies S.r.l.** *(incorporation in progress)*.
 
-**Il problema.** Ogni giorno milioni di persone hanno bisogno di ripetere un testo e lo fanno ancora a mano, con Ctrl+C e Ctrl+V. È un processo lento, soggetto a errori e, soprattutto, privo di ray tracing.
+**The problem.** Every day, millions of people need to repeat a piece of text, and they still do it by hand, with Ctrl+C and Ctrl+V. It's slow, error-prone and, above all, it has no ray tracing.
 
-**La soluzione.** Una piattaforma di ripetizione testuale ad alte prestazioni, con rendering in tempo reale accelerato via GPU.
+**The solution.** A high-performance text repetition platform with GPU-accelerated real-time rendering.
 
-**Il mercato.** Il mercato globale della produttività individuale vale oltre 90 miliardi di dollari. Ci basta l'1%.
+**The market.** The global personal productivity market is worth over $90 billion. We only need 1%.
 
-**Trazione.**
+**Traction.**
 
-| Metrica | Valore |
+| Metric | Value |
 |---|---|
-| Utenti attivi mensili | 1 (il fondatore) |
-| Retention a 30 giorni | 100% |
-| Testi ripetuti | 1.240.000+ |
-| Fatturato | Pre-revenue |
-| Burn rate | 0 € (energia elettrica esclusa) |
+| Monthly active users | 1 (the founder) |
+| 30-day retention | 100% |
+| Texts repeated | 1,240,000+ |
+| Revenue | Pre-revenue |
+| Burn rate | €0 (electricity excluded) |
 
-### 💼 Round pre-seed in corso
+### 💼 Pre-seed round now open
 
 | | |
 |---|---|
-| **Importo del round** | 250.000 € |
-| **Strumento** | SAFE post-money |
-| **Valuation cap** | 2.500.000 € |
-| **Ticket minimo** | 5.000 € |
-| **Chiusura prevista** | Q2 2027 |
+| **Round size** | €250,000 |
+| **Instrument** | Post-money SAFE |
+| **Valuation cap** | €2,500,000 |
+| **Minimum ticket** | €5,000 |
+| **Expected close** | Q2 2027 |
 
-**Uso dei fondi**
+**Use of funds**
 
-| Voce | Quota |
+| Item | Share |
 |---|---|
-| R&D (ray tracing, macchine volanti) | 45% |
+| R&D (ray tracing, flying cars) | 45% |
 | Go-to-market | 25% |
-| Primo hire (sviluppatore, rigorosamente senza AI) | 20% |
-| Hardware e infrastruttura | 10% |
+| First hire (developer, strictly no AI) | 20% |
+| Hardware and infrastructure | 10% |
 
-Per ricevere il pitch deck e l'accesso alla data room, usate il pulsante **EQUITY** dentro l'app.
+To receive the pitch deck and data room access, use the **EQUITY** button inside the app.
 
-> *Questo documento non costituisce offerta al pubblico di prodotti finanziari né sollecitazione all'investimento.*
+> *This document does not constitute a public offering of financial products or a solicitation to invest.*
 
 ---
 
 ## 🗺️ Roadmap
 
-- [x] Ripetere il testo
+- [x] Repeat text
 - [x] Ray tracing
-- [x] Macchine volanti
-- [x] Sbattere in faccia un jumpscare ai razzisti
-- [ ] Chiusura round pre-seed *(Q2 2027)*
-- [ ] Supporto VR
-- [ ] Versione per frigorifero smart
-- [ ] Serie A *(2028)*
+- [x] Flying cars
+- [x] Jumpscare racists in the face
+- [ ] Close the pre-seed round *(Q2 2027)*
+- [ ] VR support
+- [ ] Smart fridge edition
+- [ ] Series A *(2028)*
 - [ ] IPO
-- [ ] Portare il Ripetitore su Marte
+- [ ] Take Repeater to Mars
 
 ---
 
-## 🙏 Ringraziamenti
+## 🙏 Acknowledgements
 
-- **Me stesso**, per aver scritto tutto a mano
-- **Le mie mani**, nello specifico
-- **L'amore**, ingrediente segreto
+- **Myself**, for writing everything by hand
+- **My hands**, specifically
+- **Love**, the secret ingredient
 
 ---
 
 <div align="center">
 
-### ❤️ Fatto a mano. Senza AI. Con tanto amore. ❤️
+### ❤️ Handmade. No AI. With lots of love. ❤️
 
-*💸 Per sostenere il progetto usate i pulsanti **PayPal / Patreon / Ko-fi / Equity** dentro l'app.*
+*💸 To support the project, use the **PayPal / Patreon / Ko-fi / Equity** buttons inside the app.*
 
 </div>

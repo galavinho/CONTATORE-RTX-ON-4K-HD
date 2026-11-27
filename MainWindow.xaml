@@ -1,7 +1,7 @@
 <Window x:Class="Ripetitore.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Ripetitore" Width="1120" Height="740" MinWidth="900" MinHeight="620"
+        Title="Repeater" Width="1120" Height="740" MinWidth="900" MinHeight="620"
         WindowStyle="None" Background="#05060A"
         ResizeMode="CanResizeWithGrip" WindowStartupLocation="CenterScreen"
         FontFamily="{StaticResource Display}" MouseMove="Window_MouseMove">
@@ -154,7 +154,7 @@
                         <Path Data="M9,5 L13,9 L9,13 L5,9 Z" Fill="#FF003C"/>
                         <Grid.Effect><DropShadowEffect Color="#FCEE0A" BlurRadius="12" ShadowDepth="0"/></Grid.Effect>
                     </Grid>
-                    <TextBlock Text="RIPETITORE" Foreground="#FCEE0A" FontSize="15" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="REPEATER" Foreground="#FCEE0A" FontSize="15" Margin="12,0,0,0" VerticalAlignment="Center"/>
                     <TextBlock Text="// NEON EDITION" Foreground="#FF003C" FontSize="15" Margin="8,0,0,0" VerticalAlignment="Center"/>
                     <Border Margin="14,0,0,0" BorderBrush="#00F0FF" BorderThickness="1" Padding="6,1" VerticalAlignment="Center">
                         <TextBlock x:Name="Fps" Text="RT ON" Foreground="#00F0FF" FontFamily="{StaticResource Mono}" FontSize="10"/>
@@ -162,7 +162,7 @@
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,16,0">
                     <TextBlock x:Name="Clock" Style="{StaticResource Hud}" VerticalAlignment="Center" Margin="0,0,18,0" FontSize="11"/>
-                    <Button x:Name="ViewBtn" Style="{StaticResource Ghost}" Content="◈  VISTA CITTÀ" Click="View_Click" Margin="0,0,14,0" Height="30"/>
+                    <Button x:Name="ViewBtn" Style="{StaticResource Ghost}" Content="◈  CITY VIEW" Click="View_Click" Margin="0,0,14,0" Height="30"/>
                     <Button Style="{StaticResource Chrome}" Content="—" Click="Min_Click"/>
                     <Button Style="{StaticResource Chrome}" Content="☐" Click="Max_Click"/>
                     <Button Style="{StaticResource Chrome}" Content="✕" Click="Close_Click"/>
@@ -179,13 +179,13 @@
                 <!-- Pannello controlli -->
                 <StackPanel x:Name="LeftPanel">
                     <Grid>
-                        <TextBlock Text="RIPETI TUTTO." Foreground="#CCFF003C" FontSize="58" Margin="4,2,0,0">
+                        <TextBlock Text="REPEAT ANYTHING." Foreground="#CCFF003C" FontSize="58" Margin="4,2,0,0">
                             <TextBlock.RenderTransform><TranslateTransform x:Name="TitleR"/></TextBlock.RenderTransform>
                         </TextBlock>
-                        <TextBlock Text="RIPETI TUTTO." Foreground="#CC00F0FF" FontSize="58" Margin="0,0,4,2">
+                        <TextBlock Text="REPEAT ANYTHING." Foreground="#CC00F0FF" FontSize="58" Margin="0,0,4,2">
                             <TextBlock.RenderTransform><TranslateTransform x:Name="TitleC"/></TextBlock.RenderTransform>
                         </TextBlock>
-                        <TextBlock Text="RIPETI TUTTO." FontSize="58">
+                        <TextBlock Text="REPEAT ANYTHING." FontSize="58">
                             <TextBlock.Foreground>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                     <GradientStop Color="#FCEE0A" Offset="0"/>
@@ -195,12 +195,12 @@
                             </TextBlock.Foreground>
                         </TextBlock>
                     </Grid>
-                    <TextBlock Text="&gt; modulo di ripetizione testo // v2.077" Foreground="#00F0FF" FontFamily="{StaticResource Mono}" FontSize="12" Margin="2,0,0,22"/>
+                    <TextBlock Text="&gt; text repetition module // v2.077" Foreground="#00F0FF" FontFamily="{StaticResource Mono}" FontSize="12" Margin="2,0,0,22"/>
 
-                    <TextBlock Text="[01] TESTO" Style="{StaticResource Label}"/>
-                    <TextBox x:Name="InputText" Style="{StaticResource Input}" Text="Ciao!" TextChanged="Input_Changed"/>
+                    <TextBlock Text="[01] TEXT" Style="{StaticResource Label}"/>
+                    <TextBox x:Name="InputText" Style="{StaticResource Input}" Text="Hello!" TextChanged="Input_Changed"/>
 
-                    <TextBlock Text="[02] QUANTE VOLTE" Style="{StaticResource Label}" Margin="2,18,0,7"/>
+                    <TextBlock Text="[02] HOW MANY TIMES" Style="{StaticResource Label}" Margin="2,18,0,7"/>
                     <TextBox x:Name="CountText" Style="{StaticResource Input}" Text="1000" PreviewTextInput="Count_PreviewTextInput" TextChanged="Any_Changed"/>
                     <WrapPanel Margin="0,10,0,0">
                         <RadioButton Style="{StaticResource Chip}" GroupName="preset" Content="10" Checked="Preset_Checked"/>
@@ -209,19 +209,19 @@
                         <RadioButton Style="{StaticResource Chip}" GroupName="preset" Content="10000" Checked="Preset_Checked"/>
                     </WrapPanel>
 
-                    <TextBlock Text="[03] SEPARATORE" Style="{StaticResource Label}" Margin="2,18,0,7"/>
+                    <TextBlock Text="[03] SEPARATOR" Style="{StaticResource Label}" Margin="2,18,0,7"/>
                     <WrapPanel>
-                        <RadioButton x:Name="SepLine" Style="{StaticResource Chip}" GroupName="sep" Content="A CAPO" IsChecked="True" Checked="Any_Changed"/>
-                        <RadioButton x:Name="SepSpace" Style="{StaticResource Chip}" GroupName="sep" Content="SPAZIO" Checked="Any_Changed"/>
-                        <RadioButton x:Name="SepComma" Style="{StaticResource Chip}" GroupName="sep" Content="VIRGOLA" Checked="Any_Changed"/>
+                        <RadioButton x:Name="SepLine" Style="{StaticResource Chip}" GroupName="sep" Content="NEW LINE" IsChecked="True" Checked="Any_Changed"/>
+                        <RadioButton x:Name="SepSpace" Style="{StaticResource Chip}" GroupName="sep" Content="SPACE" Checked="Any_Changed"/>
+                        <RadioButton x:Name="SepComma" Style="{StaticResource Chip}" GroupName="sep" Content="COMMA" Checked="Any_Changed"/>
                     </WrapPanel>
 
-                    <CheckBox x:Name="Numbered" Content="NUMERA LE RIGHE" Margin="2,18,0,0" Checked="Any_Changed" Unchecked="Any_Changed"/>
+                    <CheckBox x:Name="Numbered" Content="NUMBER THE LINES" Margin="2,18,0,0" Checked="Any_Changed" Unchecked="Any_Changed"/>
 
-                    <Button x:Name="GenerateBtn" Style="{StaticResource Primary}" Content="GENERA  ▶" Margin="0,26,0,0" Click="Generate_Click"/>
+                    <Button x:Name="GenerateBtn" Style="{StaticResource Primary}" Content="GENERATE  ▶" Margin="0,26,0,0" Click="Generate_Click"/>
 
                     <!-- Sponsor: tutti portano allo stesso posto, ovviamente -->
-                    <TextBlock Text="[04] SOSTIENI IL PROGETTO" Style="{StaticResource Label}" Margin="2,22,0,7"/>
+                    <TextBlock Text="[04] SUPPORT THE PROJECT" Style="{StaticResource Label}" Margin="2,22,0,7"/>
                     <UniformGrid Columns="4">
                         <Button Style="{StaticResource Sponsor}" Background="#0070BA" Content="PAYPAL" Tag="$" Click="Sponsor_Click" Margin="0,0,6,0"/>
                         <Button Style="{StaticResource Sponsor}" Background="#FF424D" Content="PATREON" Tag="P" Click="Sponsor_Click" Margin="0,0,6,0"/>
@@ -264,7 +264,7 @@
                                 <TextBlock x:Name="BigCount" Text="0" FontSize="68" Foreground="#FCEE0A">
                                     <TextBlock.Effect><DropShadowEffect x:Name="CountGlow" Color="#FCEE0A" BlurRadius="30" ShadowDepth="0" Opacity="0.8"/></TextBlock.Effect>
                                 </TextBlock>
-                                <TextBlock x:Name="Stats" Text="RIPETIZIONI" Foreground="#00F0FF" FontFamily="{StaticResource Mono}" FontSize="12" Margin="2,-6,0,0"/>
+                                <TextBlock x:Name="Stats" Text="REPETITIONS" Foreground="#00F0FF" FontFamily="{StaticResource Mono}" FontSize="12" Margin="2,-6,0,0"/>
                             </StackPanel>
                             <!-- telemetria finta -->
                             <TextBlock x:Name="Telemetry" Style="{StaticResource Hud}" HorizontalAlignment="Right" VerticalAlignment="Top"
@@ -282,9 +282,9 @@
                             <ProgressBar x:Name="SpeakProgress" Height="3" VerticalAlignment="Top" Margin="0,-10,0,0"
                                          Background="#2200F0FF" BorderThickness="0" Foreground="#FCEE0A" Visibility="Collapsed"/>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,0,0">
-                                <Button x:Name="SpeakBtn" Style="{StaticResource Ghost}" Content="◉  LEGGI AD ALTA VOCE" Click="Speak_Click" Margin="0,0,10,0"/>
-                                <Button x:Name="SaveBtn" Style="{StaticResource Ghost}" Content="⇩  SALVA .TXT" Click="Save_Click" Margin="0,0,10,0"/>
-                                <Button x:Name="CopyBtn" Style="{StaticResource Ghost}" Content="⧉  COPIA" Click="Copy_Click"/>
+                                <Button x:Name="SpeakBtn" Style="{StaticResource Ghost}" Content="◉  READ ALOUD" Click="Speak_Click" Margin="0,0,10,0"/>
+                                <Button x:Name="SaveBtn" Style="{StaticResource Ghost}" Content="⇩  SAVE .TXT" Click="Save_Click" Margin="0,0,10,0"/>
+                                <Button x:Name="CopyBtn" Style="{StaticResource Ghost}" Content="⧉  COPY" Click="Copy_Click"/>
                             </StackPanel>
                         </Grid>
                     </Grid>
@@ -295,7 +295,7 @@
             <Grid Grid.Row="2" Height="26" Background="#CC05060A" ClipToBounds="True">
                 <Rectangle Height="1" VerticalAlignment="Top" Fill="#FCEE0A" Opacity="0.6"/>
                 <TextBlock x:Name="Ticker" Foreground="#FCEE0A" FontFamily="{StaticResource Mono}" FontSize="11" VerticalAlignment="Center"
-                           Text="◆ NIGHT CITY NETWORK ◆ RIPETITORE ONLINE ◆ RAYMARCHING GPU ATTIVO ◆ RIFLESSI SU ASFALTO BAGNATO ◆ NEON VOLUMETRICI ◆ FILTRO ANTI-INSULTI ARMATO ◆ PIOGGIA: 100% ◆ BUONA RIPETIZIONE, CHOOM ◆">
+                           Text="◆ NIGHT CITY NETWORK ◆ REPEATER ONLINE ◆ GPU RAYMARCHING ACTIVE ◆ WET ASPHALT REFLECTIONS ◆ VOLUMETRIC NEON ◆ ANTI-SLUR FILTER ARMED ◆ RAIN: 100% ◆ HAPPY REPEATING, CHOOM ◆">
                     <TextBlock.RenderTransform><TranslateTransform x:Name="TickerMove"/></TextBlock.RenderTransform>
                 </TextBlock>
             </Grid>
@@ -322,7 +322,7 @@
                     </Rectangle.Fill>
                 </Rectangle>
                 <Rectangle x:Name="Strobe" Fill="White" Opacity="0"/>
-                <TextBlock Text="⚠ VIOLAZIONE RILEVATA ⚠  ERRORE 0xRAZZ15M0  ⚠ ACCESSO NEGATO ⚠" Foreground="#FF003C" FontFamily="{StaticResource Mono}"
+                <TextBlock Text="⚠ VIOLATION DETECTED ⚠  ERROR 0xRAC15T  ⚠ ACCESS DENIED ⚠" Foreground="#FF003C" FontFamily="{StaticResource Mono}"
                            FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,70,0,0"/>
 
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5">
@@ -355,17 +355,17 @@
                     </Canvas>
 
                     <Grid HorizontalAlignment="Center" Margin="0,14,0,0">
-                        <TextBlock Text="EH NO." Foreground="#FF00E1FF" FontSize="110" Opacity="0.8">
+                        <TextBlock Text="NOPE." Foreground="#FF00E1FF" FontSize="110" Opacity="0.8">
                             <TextBlock.RenderTransform><TranslateTransform x:Name="GlitchC"/></TextBlock.RenderTransform>
                         </TextBlock>
-                        <TextBlock Text="EH NO." Foreground="#FFFF0040" FontSize="110" Opacity="0.8">
+                        <TextBlock Text="NOPE." Foreground="#FFFF0040" FontSize="110" Opacity="0.8">
                             <TextBlock.RenderTransform><TranslateTransform x:Name="GlitchR"/></TextBlock.RenderTransform>
                         </TextBlock>
-                        <TextBlock Text="EH NO." Foreground="White" FontSize="110"/>
+                        <TextBlock Text="NOPE." Foreground="White" FontSize="110"/>
                     </Grid>
-                    <TextBlock x:Name="ScareMsg" Text="Qui gli insulti razzisti non passano."
+                    <TextBlock x:Name="ScareMsg" Text="Racist slurs do not get through here."
                                Foreground="#FFE0E0" FontSize="26" HorizontalAlignment="Center" Margin="0,-4,0,0"/>
-                    <TextBlock Text="[ CLICCA PER CHIUDERE ]" Foreground="#FF9A9A" FontFamily="{StaticResource Mono}" FontSize="12" HorizontalAlignment="Center" Margin="0,24,0,0"/>
+                    <TextBlock Text="[ CLICK TO CLOSE ]" Foreground="#FF9A9A" FontFamily="{StaticResource Mono}" FontSize="12" HorizontalAlignment="Center" Margin="0,24,0,0"/>
                 </StackPanel>
             </Grid>
         </Grid>
